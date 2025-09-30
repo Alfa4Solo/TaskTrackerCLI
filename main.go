@@ -2,24 +2,25 @@ package main
 
 import (
 	"fmt"
+	"os"
 )
 
 func main() {
 	tm := TaskManager{
 		filePath: "tasks.json",
 	}
-	var err error
-	fmt.Print("Hi! This is yor personal Task Tracker(^`w`^)\nWhat shall i do(lib task-cli)?\n")
-	err = tm.Load()
-	if err != nil {
-		fmt.Println(err)
+	if len(os.Args) < 2 {
 		return
 	}
-	for {
-		cmdCommand := StartMenu()
-		err = tm.Caller(cmdCommand)
-		if err != nil {
-			fmt.Println(err)
-		}
+
+	err := tm.Load()
+	if err != nil {
+		fmt.Println("Error loading tasks:", err)
+		return
+	}
+
+	err = tm.Caller(os.Args[1:])
+	if err != nil {
+		fmt.Println("Error:", err)
 	}
 }
